@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RideEase - Taxi Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Nunito Sans', sans-serif;
+    }
+
+    body {
+      background: #F8F8F8;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Layered circular background shapes */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .circle.one {
+      width: 400px;
+      height: 400px;
+      background-color: #FFCC00;
+      opacity: 0.1;
+      top: -100px;
+      left: -100px;
+    }
+
+    .circle.two {
+      width: 500px;
+      height: 500px;
+      background-color: #d1d1d1;
+      opacity: 0.08;
+      bottom: -150px;
+      right: -150px;
+    }
+
+    .circle.three {
+      width: 300px;
+      height: 300px;
+      background-color: #FFCC00;
+      opacity: 0.06;
+      bottom: 50px;
+      left: 50px;
+    }
+
+    .circle.four {
+      width: 350px;
+      height: 350px;
+      background-color: #d1d1d1;
+      opacity: 0.05;
+      top: 100px;
+      right: 100px;
+    }
+
+    .card {
+      background: #FFFFFF;
+      padding: 40px 30px;
+      border-radius: 16px 16px 24px 24px;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      display: none;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.3s ease;
+      border-left: 6px solid #FFCC00;
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    h1 {
+      color: #333333;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #555555;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    button {
+      background: #FFCC00;
+      color: #333333;
+      border: none;
+      padding: 12px 30px;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #e6b800;
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .role-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .role-card {
+      background: #FFFFFF;
+      padding: 30px 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+      flex: 1 1 120px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-top: 4px solid #FFCC00;
+    }
+
+    .role-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #CCC;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    input:focus {
+      border-color: #FFCC00;
+      box-shadow: 0 0 6px rgba(255,204,0,0.3);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Layered circles -->
+  <div class="circle one"></div>
+  <div class="circle two"></div>
+  <div class="circle three"></div>
+  <div class="circle four"></div>
+
+  <!-- Welcome Page -->
+  <div class="card active" id="welcomePage">
+    <h1>WELCOME </h1>
+    <p>Book your ride quickly and confidently.</p>
+    <button onclick="nextPage('rolePage')">Get Started</button>
+  </div>
+
+  <!-- Role Selection -->
+  <div class="card" id="rolePage">
+    <h1>Select Your Role</h1>
+    <div class="role-group">
+      <div class="role-card" onclick="nextPage('customerForm')">Customer</div>
+      <div class="role-card" onclick="nextPage('driverForm')">Driver</div>
+    </div>
+  </div>
+
+  <!-- Customer Form -->
+  <div class="card" id="customerForm">
+    <h1>Customer Information</h1>
+    <form onsubmit="event.preventDefault(); nextPage('bookingForm')">
+      <input type="text" placeholder="Full Name" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <input type="email" placeholder="Email Address" required>
+      <button type="submit">Next</button>
+    </form>
+  </div>
+
+  <!-- Driver Form -->
+  <div class="card" id="driverForm">
+    <h1>Driver Information</h1>
+    <form onsubmit="event.preventDefault(); alert('Driver details submitted!');">
+      <input type="text" placeholder="Full Name" required>
+      <input type="number" placeholder="Age" required>
+      <input type="text" placeholder="Gender" required>
+      <input type="tel" placeholder="Phone Number" required>
+      <input type="email" placeholder="Email Address" required>
+      <input type="text" placeholder="Region / City" required>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="card" id="bookingForm">
+    <h1>Enter Trip Details</h1>
+    <form onsubmit="event.preventDefault(); alert('Ride booked successfully!');">
+      <input type="text" placeholder="Pickup Location" required>
+      <input type="text" placeholder="Destination" required>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    function nextPage(pageId) {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
